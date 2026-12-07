@@ -207,10 +207,32 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
     <p class="legend">Pour chaque question, cotez la réponse (✓ claire · ~ partielle · ✗ absente ou problématique) et justifiez-la en une phrase.</p>
     <div id="grille"></div>
   </div>
+  <div class="card">
+    <h2>Contre-expertise : binôme contre binôme, même article</h2>
+    <p class="legend">Comparez vos cotations question par question avec un binôme qui a analysé le même article. Un désaccord se tranche uniquement avec une phrase de l'article. Notez la cotation retenue.</p>
+    <label class="f">Questions de la grille sur lesquelles nos cotations différaient (numéros)</label>
+    <textarea data-k="ce1"></textarea>
+    <label class="f">Pour chacune : la phrase de l'article qui tranche et la cotation retenue</label>
+    <textarea data-k="ce2"></textarea>
+    <label class="f">Ce que nous avons corrigé dans notre analyse</label>
+    <textarea data-k="ce3"></textarea>
+  </div>
 </section>
 
 <!-- 4. SYNTHÈSE -->
 <section id="synthese" class="hide">
+  <div class="card">
+    <h2>Croisement : binôme contre binôme, autre article</h2>
+    <p class="legend">Chaque binôme présente son article en 5 minutes : ce qu'il permet d'affirmer et ce qu'il ne permet pas d'affirmer. L'autre binôme pose deux questions imposées : la question 5 (l'exposition précède-t-elle le résultat ?) et la question 7 (quelle amplitude, quelle incertitude ?).</p>
+    <label class="f">Article présenté par l'autre binôme</label>
+    <textarea data-k="cr1"></textarea>
+    <label class="f">Ce que cet article permet d'affirmer</label>
+    <textarea data-k="cr2"></textarea>
+    <label class="f">Ce que cet article ne permet pas d'affirmer</label>
+    <textarea data-k="cr3"></textarea>
+    <label class="f">Leurs réponses aux questions 5 et 7</label>
+    <textarea data-k="cr4"></textarea>
+  </div>
   <div class="card">
     <h2>Synthèse (10 lignes, en français, sans jargon)</h2>
     <textarea id="syn" style="min-height:160px" data-k="syn"></textarea>
@@ -310,6 +332,8 @@ function exportText(){
   TAGS.forEach(t=>{const n=Object.entries(S.tags||{}).filter(e=>e[1]===t[0]).map(e=>+e[0]).sort((x,y)=>x-y);if(n.length)o+=`- ${t[1]} : ${n.map(i=>"« "+ss[i].slice(0,70)+"… »").join(" ; ")}\n`});
   o+="\n2. FICHE STRUCTURE\n";FICHE.forEach(f=>o+=`- ${f[1]} : ${S["f_"+f[0]]||"—"}\n`);
   o+="\n3. GRILLE CRITIQUE\n";const L={ok:"✓",mid:"~",ko:"✗"};GRILLE.forEach(g=>o+=`- ${g[1]} [${L[S["v_"+g[0]]]||" "}] ${S["g_"+g[0]]||""}\n`);
+  o+=`\n3 bis. CONTRE-EXPERTISE (même article)\n- Désaccords : ${S.ce1||"—"}\n- Phrases qui tranchent, cotations retenues : ${S.ce2||"—"}\n- Corrections : ${S.ce3||"—"}\n`;
+  o+=`\n3 ter. CROISEMENT (autre article)\n- Article : ${S.cr1||"—"}\n- Permet d'affirmer : ${S.cr2||"—"}\n- Ne permet pas d'affirmer : ${S.cr3||"—"}\n- Réponses aux questions 5 et 7 : ${S.cr4||"—"}\n`;
   o+=`\n4. SYNTHÈSE\n${S.syn||"—"}\n\n5. TRANSFERT CLINIQUE\n- Ce que ça change : ${S.tr1||"—"}\n- Ce que je m'interdis d'affirmer : ${S.tr2||"—"}\n- Évaluer l'effet chez un enfant : ${S.tr3||"—"}\n- Limite principale : ${S.tr4||"—"}\n`;
   $("#out").textContent=o;return o;
 }
